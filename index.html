@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Femboy World 💖</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#ffd6e8;--bg2:#d6e4ff;--card:rgba(255,255,255,.75);
+  --text:#5a2a4a;--pink:#ff4fa3;--pink-d:#c93a82;--blue:#7aa8ff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#2a1030;--bg2:#101c3a;--card:rgba(40,24,52,.75);
+    --text:#ffd9ec;--pink:#ff6fb8;--pink-d:#ff4fa3;--blue:#8fb4ff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#2a1030;--bg2:#101c3a;--card:rgba(40,24,52,.75);
+  --text:#ffd9ec;--pink:#ff6fb8;--pink-d:#ff4fa3;--blue:#8fb4ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:48px 20px 64px;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;color:var(--text);
+  text-align:center;overflow-x:hidden;
+}
+.float{position:fixed;font-size:28px;opacity:.5;animation:rise 12s linear infinite;pointer-events:none}
+.float:nth-child(1){left:8%;animation-delay:0s}
+.float:nth-child(2){left:28%;animation-delay:3s}
+.float:nth-child(3){left:52%;animation-delay:6s}
+.float:nth-child(4){left:74%;animation-delay:2s}
+.float:nth-child(5){left:90%;animation-delay:8s}
+@keyframes rise{from{bottom:-40px;transform:rotate(0)}to{bottom:105%;transform:rotate(360deg)}}
+main{position:relative;max-width:720px;margin:0 auto}
+h1{
+  font-size:clamp(34px,8vw,60px);margin:0 0 8px;
+  background:linear-gradient(90deg,var(--pink),var(--blue));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{font-size:18px;margin:0 0 28px;opacity:.85}
+img{
+  display:block;margin:0 auto 28px;width:260px;max-width:80%;
+  border-radius:50%;border:5px solid var(--pink);
+  background:#fff;box-shadow:0 10px 30px rgba(255,79,163,.4);
+  animation:bob 3s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.card{
+  background:var(--card);backdrop-filter:blur(8px);
+  border-radius:24px;padding:24px 28px;margin:0 auto 28px;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+h2{margin:0 0 12px;color:var(--pink)}
+ul{list-style:none;margin:0;padding:0;text-align:left;font-size:19px}
+li{padding:10px 14px;margin:8px 0;border-radius:14px;background:rgba(255,79,163,.12);transition:transform .2s}
+li:hover{transform:translateX(8px)}
+li::before{content:"🌸 "}
+a{
+  display:inline-block;padding:14px 32px;border-radius:999px;
+  background:linear-gradient(90deg,var(--pink),var(--blue));
+  color:#fff;text-decoration:none;font-weight:bold;font-size:18px;
+  box-shadow:0 6px 18px rgba(255,79,163,.45);transition:transform .2s;
+}
+a:hover{transform:scale(1.08) rotate(-2deg)}
+footer{margin-top:36px;font-size:14px;opacity:.7}
+</style>
+</head>
+<body>
+<span class="float">💖</span><span class="float">🌸</span><span class="float">✨</span><span class="float">🎀</span><span class="float">💗</span>
+
+<main>
+  <h1>Хостинг Сайту 💖</h1>
+  <h2>Femboy World 💖</h2>
+  <p class="sub">Милий стиль, м’які кольори й повна свобода бути собою</p>
+
+  <img id="photo" alt="Femboy картинка">
+
+  <section class="card">
+    <h2>Чому це круто</h2>
+    <ul>
+      <li>Милий і стильний образ</li>
+      <li>Рожеві худі, гольфи та аксесуари</li>
+      <li>Впевненість у собі</li>
+      <li>Свобода самовираження</li>
+      <li>Велика і дружня спільнота</li>
+    </ul>
+  </section>
+
+  <a href="https://uk.wikipedia.org/wiki/Фембой" target="_blank" rel="noopener">Дізнатися більше ✨</a>
+
+  <footer>Зроблено з любов’ю 💗</footer>
+</main>
+
+<script>
+  // ====== ТУТ ВСТАВ СВОЄ ФОТО ======
+  // Варіант 1: локальний файл поруч з index.html, наприклад "photo.jpg"
+  // Варіант 2: пряме посилання на картинку з Pinterest (https://i.pinimg.com/...)
+  // Якщо залишити порожнім або посилання не працює, покажеться стандартна картинка.
+  const PHOTO = "https://i.pinimg.com/736x/d3/4f/72/d34f72529c0f39880461c6bbb02e7734.jpg";
+  // =================================
+
+  const FALLBACK = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ffe3f1'/><polygon points='45,70 55,18 90,50' fill='%23ff8cc6'/><polygon points='155,70 145,18 110,50' fill='%23ff8cc6'/><polygon points='55,60 58,34 78,52' fill='%23ffc2e0'/><polygon points='145,60 142,34 122,52' fill='%23ffc2e0'/><circle cx='100' cy='105' r='62' fill='%23ffe8d6'/><path d='M40 100 Q45 40 100 42 Q155 40 160 100 Q135 70 100 72 Q65 70 40 100Z' fill='%23ff8cc6'/><ellipse cx='75' cy='108' rx='8' ry='11' fill='%235a2a4a'/><ellipse cx='125' cy='108' rx='8' ry='11' fill='%235a2a4a'/><circle cx='78' cy='104' r='3' fill='white'/><circle cx='128' cy='104' r='3' fill='white'/><ellipse cx='58' cy='128' rx='11' ry='6' fill='%23ff9ccb' opacity='.7'/><ellipse cx='142' cy='128' rx='11' ry='6' fill='%23ff9ccb' opacity='.7'/><path d='M88 136 Q94 144 100 136 Q106 144 112 136' stroke='%235a2a4a' stroke-width='3' fill='none' stroke-linecap='round'/><rect x='88' y='158' width='24' height='10' rx='5' fill='%23ff4fa3'/></svg>";
+  const img = document.getElementById("photo");
+  img.onerror = function () { img.onerror = null; img.src = FALLBACK; };
+  img.src = PHOTO || FALLBACK;
+</script>
+</body>
+</html>
