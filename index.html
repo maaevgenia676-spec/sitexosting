@@ -1,101 +1,141 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-pal="pink">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Femboy World 💖</title>
 <style>
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg1:#ffd6e8;--bg2:#d6e4ff;--card:rgba(255,255,255,.75);
-  --text:#5a2a4a;--pink:#ff4fa3;--pink-d:#c93a82;--blue:#7aa8ff;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg1:#2a1030;--bg2:#101c3a;--card:rgba(40,24,52,.75);
-    --text:#ffd9ec;--pink:#ff6fb8;--pink-d:#ff4fa3;--blue:#8fb4ff;
-  }
-}
-:root[data-theme="dark"]{
-  --bg1:#2a1030;--bg2:#101c3a;--card:rgba(40,24,52,.75);
-  --text:#ffd9ec;--pink:#ff6fb8;--pink-d:#ff4fa3;--blue:#8fb4ff;
-}
+[data-pal=pink]{--a:#ff4fa3;--b:#7aa8ff;--g1:#ffd6e8;--g2:#d6e4ff}
+[data-pal=blue]{--a:#4f8bff;--b:#4fe0c0;--g1:#d6e8ff;--g2:#d6fff4}
+[data-pal=purple]{--a:#a24fff;--b:#ff7ac8;--g1:#e6d6ff;--g2:#ffd6f0}
+[data-pal=mint]{--a:#16b88a;--b:#ffa94f;--g1:#d6fff0;--g2:#fff0d6}
+html{--card:rgba(255,255,255,.7);--text:#4a2340;scroll-behavior:smooth}
+html[data-mode=dark]{--g1:#1d1030;--g2:#0e1a33;--card:rgba(36,22,50,.7);--text:#ffe3f1}
 *{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;padding:48px 20px 64px;
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
-  background:linear-gradient(135deg,var(--bg1),var(--bg2));
-  background-attachment:fixed;color:var(--text);
-  text-align:center;overflow-x:hidden;
-}
-.float{position:fixed;font-size:28px;opacity:.5;animation:rise 12s linear infinite;pointer-events:none}
-.float:nth-child(1){left:8%;animation-delay:0s}
-.float:nth-child(2){left:28%;animation-delay:3s}
-.float:nth-child(3){left:52%;animation-delay:6s}
-.float:nth-child(4){left:74%;animation-delay:2s}
-.float:nth-child(5){left:90%;animation-delay:8s}
-@keyframes rise{from{bottom:-40px;transform:rotate(0)}to{bottom:105%;transform:rotate(360deg)}}
-main{position:relative;max-width:720px;margin:0 auto}
-h1{
-  font-size:clamp(34px,8vw,60px);margin:0 0 8px;
-  background:linear-gradient(90deg,var(--pink),var(--blue));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.sub{font-size:18px;margin:0 0 28px;opacity:.85}
-img{
-  display:block;margin:0 auto 28px;width:260px;max-width:80%;
-  border-radius:50%;border:5px solid var(--pink);
-  background:#fff;box-shadow:0 10px 30px rgba(255,79,163,.4);
-  animation:bob 3s ease-in-out infinite;
-}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.card{
-  background:var(--card);backdrop-filter:blur(8px);
-  border-radius:24px;padding:24px 28px;margin:0 auto 28px;
-  box-shadow:0 8px 24px rgba(0,0,0,.08);
-}
-h2{margin:0 0 12px;color:var(--pink)}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+  background:linear-gradient(135deg,var(--g1),var(--g2)) fixed;overflow-x:hidden;transition:background .5s}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:60}
+nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  padding:10px 14px;background:var(--card);backdrop-filter:blur(12px);box-shadow:0 2px 16px rgba(0,0,0,.08)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.nb{padding:8px 16px;border-radius:999px;background:transparent;font-weight:600;transition:.2s}
+.nb:hover{background:var(--a);color:#fff;transform:translateY(-2px)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:.2s}
+.dot:hover{transform:scale(1.3)}
+main{max-width:860px;margin:0 auto;padding:0 18px 60px;text-align:center}
+section{padding:48px 0 12px}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+h1{font-size:clamp(34px,8vw,64px);margin:20px 0 4px;background:linear-gradient(90deg,var(--a),var(--b),var(--a));
+  background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+h2{color:var(--a);margin:0 0 14px}
+.type{font-size:20px;min-height:30px;margin:6px 0 26px}
+.type::after{content:"|";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo{perspective:700px;display:inline-block}
+img{display:block;width:280px;max-width:78vw;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--a);
+  background:#fff;box-shadow:0 12px 36px color-mix(in srgb,var(--a) 50%,transparent);cursor:pointer;
+  transition:transform .15s,box-shadow .3s;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+.counter{margin:16px 0 0;font-size:18px}
+.counter b{color:var(--a);font-size:26px}
+.card{background:var(--card);backdrop-filter:blur(10px);border-radius:26px;padding:24px 26px;margin:0 auto;
+  box-shadow:0 8px 28px rgba(0,0,0,.08)}
 ul{list-style:none;margin:0;padding:0;text-align:left;font-size:19px}
-li{padding:10px 14px;margin:8px 0;border-radius:14px;background:rgba(255,79,163,.12);transition:transform .2s}
-li:hover{transform:translateX(8px)}
+li{padding:12px 16px;margin:9px 0;border-radius:16px;background:color-mix(in srgb,var(--a) 14%,transparent);
+  cursor:pointer;transition:.25s;user-select:none}
 li::before{content:"🌸 "}
-a{
-  display:inline-block;padding:14px 32px;border-radius:999px;
-  background:linear-gradient(90deg,var(--pink),var(--blue));
-  color:#fff;text-decoration:none;font-weight:bold;font-size:18px;
-  box-shadow:0 6px 18px rgba(255,79,163,.45);transition:transform .2s;
-}
-a:hover{transform:scale(1.08) rotate(-2deg)}
-footer{margin-top:36px;font-size:14px;opacity:.7}
+li:hover{transform:translateX(10px)}
+li.liked{background:var(--a);color:#fff}
+li.liked::before{content:"💖 "}
+.hint{font-size:14px;opacity:.7;margin-top:10px}
+.btn{display:inline-block;padding:13px 30px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));
+  color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:.2s}
+.btn:hover{transform:scale(1.08) rotate(-2deg)}
+.out{font-size:22px;font-weight:600;min-height:60px;margin:18px 0;display:flex;align-items:center;justify-content:center}
+.opt{display:block;width:100%;margin:8px 0;padding:13px;border-radius:14px;background:color-mix(in srgb,var(--a) 14%,transparent);
+  font-size:17px;transition:.2s}
+.opt:hover{background:var(--a);color:#fff;transform:scale(1.02)}
+.prog{height:8px;border-radius:9px;background:rgba(0,0,0,.1);margin-bottom:16px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--a);transition:.4s}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stat{flex:1 1 140px;padding:16px;border-radius:20px;background:var(--card)}
+.stat b{display:block;font-size:28px;color:var(--a)}
+#top{position:fixed;right:18px;bottom:18px;z-index:45;width:48px;height:48px;border-radius:50%;background:var(--a);color:#fff;
+  font-size:22px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#top.on{opacity:1;pointer-events:auto}
+footer{padding:30px 0;font-size:14px;opacity:.75}
 </style>
 </head>
 <body>
-<span class="float">💖</span><span class="float">🌸</span><span class="float">✨</span><span class="float">🎀</span><span class="float">💗</span>
+<canvas id="fx"></canvas><div id="bar"></div>
+
+<nav>
+  <button class="nb" data-go="home">🏠 Головна</button>
+  <button class="nb" data-go="why">🌸 Чому круто</button>
+  <button class="nb" data-go="fun">🎲 Фан</button>
+  <button class="nb" data-go="quiz">🧪 Тест</button>
+  <span id="dots" style="display:flex;gap:8px"></span>
+  <button class="nb" id="mode" title="Темна/світла тема">🌙</button>
+</nav>
 
 <main>
-  <h1>Хостинг Сайту 💖</h1>
-  <h2>Femboy World 💖</h2>
-  <p class="sub">Милий стиль, м’які кольори й повна свобода бути собою</p>
-
-  <img id="photo" alt="Femboy картинка">
-
-  <section class="card">
-    <h2>Чому це круто</h2>
-    <ul>
-      <li>Милий і стильний образ</li>
-      <li>Рожеві худі, гольфи та аксесуари</li>
-      <li>Впевненість у собі</li>
-      <li>Свобода самовираження</li>
-      <li>Велика і дружня спільнота</li>
-    </ul>
+  <section id="home">
+    <h1>Хостинг Сайту 💖</h1>
+    <h2>Femboy World 💖</h2>
+    <div class="type" id="type"></div>
+    <div class="photo" id="photoBox"><img id="photo" alt="Femboy картинка"></div>
+    <p class="counter">Натисни на фото! Милоти: <b id="cnt">0</b></p>
   </section>
 
-  <a href="https://uk.wikipedia.org/wiki/Фембой" target="_blank" rel="noopener">Дізнатися більше ✨</a>
+  <section id="why" class="reveal">
+    <div class="card">
+      <h2>Чому це круто</h2>
+      <ul id="list">
+        <li>Милий і стильний образ</li>
+        <li>Рожеві худі, гольфи та аксесуари</li>
+        <li>Впевненість у собі</li>
+        <li>Свобода самовираження</li>
+        <li>Велика і дружня спільнота</li>
+      </ul>
+      <p class="hint">Тицяй на пункти, щоб лайкнути 💖 (<span id="likes">0</span>/5)</p>
+    </div>
+  </section>
 
-  <footer>Зроблено з любов’ю 💗</footer>
+  <section id="fun" class="reveal">
+    <div class="card">
+      <h2>Генератор компліментів</h2>
+      <div class="out" id="comp">Натисни кнопку ✨</div>
+      <button class="btn" id="compBtn">Отримати комплімент</button>
+      <button class="btn" id="boom" style="margin-left:6px">🎆 Салют</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="reveal">
+    <div class="card">
+      <h2>Який ти femboy-стиль?</h2>
+      <div class="prog"><i id="qp"></i></div>
+      <div id="qbox"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="stats">
+      <div class="stat"><b id="time">0</b>секунд на сайті</div>
+      <div class="stat"><b id="scr">0%</b>прокручено</div>
+      <div class="stat"><b id="vis">1</b>твоїх візитів</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <a class="btn" href="https://uk.wikipedia.org/wiki/Фембой" target="_blank" rel="noopener">Дізнатися більше ✨</a>
+  </section>
+
+  <footer>Зроблено з любов’ю 💗 · клікай будь-де, щоб побачити серденька</footer>
 </main>
+<button id="top" title="Нагору">↑</button>
 
 <script>
   // ====== ТУТ ВСТАВ СВОЄ ФОТО ======
@@ -106,9 +146,166 @@ footer{margin-top:36px;font-size:14px;opacity:.7}
   // =================================
 
   const FALLBACK = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ffe3f1'/><polygon points='45,70 55,18 90,50' fill='%23ff8cc6'/><polygon points='155,70 145,18 110,50' fill='%23ff8cc6'/><polygon points='55,60 58,34 78,52' fill='%23ffc2e0'/><polygon points='145,60 142,34 122,52' fill='%23ffc2e0'/><circle cx='100' cy='105' r='62' fill='%23ffe8d6'/><path d='M40 100 Q45 40 100 42 Q155 40 160 100 Q135 70 100 72 Q65 70 40 100Z' fill='%23ff8cc6'/><ellipse cx='75' cy='108' rx='8' ry='11' fill='%235a2a4a'/><ellipse cx='125' cy='108' rx='8' ry='11' fill='%235a2a4a'/><circle cx='78' cy='104' r='3' fill='white'/><circle cx='128' cy='104' r='3' fill='white'/><ellipse cx='58' cy='128' rx='11' ry='6' fill='%23ff9ccb' opacity='.7'/><ellipse cx='142' cy='128' rx='11' ry='6' fill='%23ff9ccb' opacity='.7'/><path d='M88 136 Q94 144 100 136 Q106 144 112 136' stroke='%235a2a4a' stroke-width='3' fill='none' stroke-linecap='round'/><rect x='88' y='158' width='24' height='10' rx='5' fill='%23ff4fa3'/></svg>";
-  const img = document.getElementById("photo");
-  img.onerror = function () { img.onerror = null; img.src = FALLBACK; };
+
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* --- фото + запасне --- */
+  const img = $("photo");
+  img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
   img.src = PHOTO || FALLBACK;
+
+  /* --- теми --- */
+  const pals = { pink: "#ff4fa3", blue: "#4f8bff", purple: "#a24fff", mint: "#16b88a" };
+  root.dataset.pal = store.get("pal", "pink");
+  root.dataset.mode = store.get("mode", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  Object.entries(pals).forEach(([k, c]) => {
+    const d = document.createElement("button");
+    d.className = "dot"; d.style.background = c; d.title = k;
+    d.onclick = () => { root.dataset.pal = k; store.set("pal", k); burst(innerWidth / 2, 80, 14); };
+    $("dots").appendChild(d);
+  });
+  const modeBtn = $("mode");
+  const syncMode = () => modeBtn.textContent = root.dataset.mode === "dark" ? "☀️" : "🌙";
+  modeBtn.onclick = () => { root.dataset.mode = root.dataset.mode === "dark" ? "light" : "dark"; store.set("mode", root.dataset.mode); syncMode(); };
+  syncMode();
+
+  /* --- навігація --- */
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => $(b.dataset.go).scrollIntoView({ behavior: "smooth" }));
+  $("top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+  /* --- друкований текст --- */
+  const phrases = ["М’який стиль і сильний характер ✨", "Рожевий — це круто 🎀", "Будь собою, і крапка 💖", "Милота без правил 🌸"];
+  let pi = 0, ci = 0, del = false;
+  (function tick() {
+    const p = phrases[pi];
+    $("type").textContent = p.slice(0, ci);
+    if (!del && ci === p.length) { del = true; return setTimeout(tick, 1400); }
+    if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+    ci += del ? -1 : 1;
+    setTimeout(tick, del ? 30 : 70);
+  })();
+
+  /* --- частинки --- */
+  const cv = $("fx"), cx = cv.getContext("2d");
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  resize(); addEventListener("resize", resize);
+  let parts = [], running = false;
+  const icons = ["💖", "✨", "🌸", "💗", "🎀", "⭐"];
+  function burst(x, y, n = 18) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.28, s = 2 + Math.random() * 5;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 1, size: 14 + Math.random() * 16, ch: icons[Math.random() * icons.length | 0] });
+    }
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  function loop() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(p => p.life > 0);
+    parts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .12; p.life -= .014;
+      cx.globalAlpha = Math.max(p.life, 0);
+      cx.font = p.size + "px serif";
+      cx.fillText(p.ch, p.x, p.y);
+    });
+    if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+  addEventListener("click", e => burst(e.clientX, e.clientY, 8));
+  let lastTrail = 0;
+  addEventListener("mousemove", e => {
+    const t = Date.now();
+    if (t - lastTrail > 90) { lastTrail = t; burst(e.clientX, e.clientY, 1); }
+  });
+
+  /* --- фото: нахил + лічильник --- */
+  const box = $("photoBox");
+  box.addEventListener("mousemove", e => {
+    const r = img.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    img.style.transform = `rotateY(${x * 24}deg) rotateX(${-y * 24}deg) scale(1.05)`;
+  });
+  box.addEventListener("mouseleave", () => img.style.transform = "");
+  let cnt = +store.get("cnt", 0);
+  $("cnt").textContent = cnt;
+  img.addEventListener("click", e => {
+    e.stopPropagation();
+    cnt++; $("cnt").textContent = cnt; store.set("cnt", cnt);
+    burst(e.clientX, e.clientY, 24);
+    if (cnt % 10 === 0) { burst(innerWidth / 2, innerHeight / 2, 80); }
+  });
+
+  /* --- список: лайки --- */
+  const items = [...document.querySelectorAll("#list li")];
+  const updLikes = () => $("likes").textContent = items.filter(l => l.classList.contains("liked")).length;
+  items.forEach(li => li.onclick = e => { e.stopPropagation(); li.classList.toggle("liked"); updLikes(); burst(e.clientX, e.clientY, 10);
+    if (items.every(l => l.classList.contains("liked"))) burst(innerWidth / 2, innerHeight / 2, 70); });
+
+  /* --- компліменти --- */
+  const comps = ["Ти неймовірно стильний 💅", "Твоя енергія — просто космос ✨", "З тобою світ яскравіший 🌈",
+    "Ти виглядаєш чудово 💖", "Впевненість — твій найкращий аксесуар 🎀", "Ти бездоганний 🌸",
+    "Твій стиль надихає 🔥", "Ти справжня милота 🧸", "Будь собою — це найкрасивіше 💗"];
+  let lastC = -1;
+  $("compBtn").onclick = e => {
+    let i; do { i = Math.random() * comps.length | 0; } while (i === lastC);
+    lastC = i; $("comp").textContent = comps[i];
+    burst(e.clientX, e.clientY, 14);
+  };
+  $("boom").onclick = e => {
+    e.stopPropagation();
+    for (let i = 0; i < 6; i++) setTimeout(() => burst(Math.random() * innerWidth, Math.random() * innerHeight * .6, 30), i * 180);
+  };
+
+  /* --- тест --- */
+  const Q = [
+    ["Улюблений колір?", ["Пастельний рожевий", "Яскравий неон", "Лавандовий"]],
+    ["Ідеальний вечір?", ["Фільми й плед", "Вечірка з друзями", "Ігри з навушниками"]],
+    ["Улюблений аксесуар?", ["Гольфи", "Чокер і блиск", "Худі з вушками"]]
+  ];
+  const R = [
+    ["Софт-femboy 🧸", "Ти м’який, затишний і дуже милий. Плед, какао і рожеві гольфи — твоє все."],
+    ["Глем-femboy 💅", "Ти — головний герой будь-якої вечірки. Блиск, стиль і впевненість на максимум."],
+    ["Кібер-femboy 🎧", "Ти поєднуєш милоту й гейм-вайб. Навушники з вушками — твоя сила."]
+  ];
+  let qi = 0, sc = [0, 0, 0];
+  function showQ() {
+    $("qp").style.width = (qi / Q.length * 100) + "%";
+    if (qi >= Q.length) {
+      const w = sc.indexOf(Math.max(...sc));
+      $("qbox").innerHTML = `<div class="out" style="flex-direction:column"><div>${R[w][0]}</div><p style="font-size:17px;font-weight:400">${R[w][1]}</p></div><button class="btn" id="again">Пройти ще раз</button>`;
+      $("again").onclick = () => { qi = 0; sc = [0, 0, 0]; showQ(); };
+      burst(innerWidth / 2, innerHeight / 2, 60);
+      return;
+    }
+    $("qbox").innerHTML = `<h3 style="margin:0 0 10px">${Q[qi][0]}</h3>`;
+    Q[qi][1].forEach((t, i) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.textContent = t;
+      b.onclick = e => { e.stopPropagation(); sc[i]++; qi++; burst(e.clientX, e.clientY, 8); showQ(); };
+      $("qbox").appendChild(b);
+    });
+  }
+  showQ();
+
+  /* --- поява при скролі --- */
+  const io = new IntersectionObserver(es => es.forEach(en => en.isIntersecting && en.target.classList.add("show")), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* --- прогрес, статистика --- */
+  addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? scrollY / h * 100 : 0;
+    $("bar").style.width = p + "%";
+    $("scr").textContent = Math.round(p) + "%";
+    $("top").classList.toggle("on", scrollY > 400);
+  });
+  let sec = 0;
+  setInterval(() => $("time").textContent = ++sec, 1000);
+  const v = +store.get("visits", 0) + 1;
+  store.set("visits", v); $("vis").textContent = v;
 </script>
 </body>
 </html>
